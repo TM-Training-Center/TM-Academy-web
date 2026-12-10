@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>達明機器人培訓中心 (TM Academy) - Techman Robot Global Training Center</title>
+    
+    <meta name="description" content="達明機器人培訓中心 (TM Academy) 提供原廠認證的自動化工程師培訓。身為 Techman Robot Global Training & Academic Collaboration Center，我們致力於機械手臂教育、產學合作、AI 協作型機器人認證及全國智慧製造應用競賽。">
+    
+    <meta name="keywords" content="達明機器人, 達明機器人培訓中心, TM Academy, Techman Robot, Global Training Center, 協作型機器人, 機械手臂證照, 自動化工程師">
+
+    <!-- 競賽頁 SEO：要改競賽搜尋標題或描述，只改下面兩行文字。 -->
+    <script>
+      (() => {
+        const descriptionTag = document.querySelector('meta[name="description"]');
+        const generalTitle = document.title;
+        const generalDescription = descriptionTag.content;
+        const competitionTitle = "全國智慧製造應用競賽｜AI機械手臂競賽｜達明機器人";
+        const competitionDescription = "達明機器人舉辦全國智慧製造應用競賽，結合 AI 協作型機器人、機械手臂操作及智慧製造實務應用。提供競賽介紹、歷屆得獎名單及最新活動消息。";
+        const canonical = document.createElement('link');
+        canonical.rel = 'canonical';
+        document.head.appendChild(canonical);
+
+        window.updateAcademySeo = (page) => {
+          const isCompetition = page === 'competition';
+          document.title = isCompetition ? competitionTitle : generalTitle;
+          descriptionTag.content = isCompetition ? competitionDescription : generalDescription;
+          canonical.href = isCompetition ? "https://www.academy.tm-robot.com/competition" : "https://www.academy.tm-robot.com/";
+        };
+
+        const route = window.location.pathname.replace(/^\/+|\/+$/g, '');
+        window.updateAcademySeo(route || window.location.hash.slice(1) || 'home');
+      })();
+    </script>
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="達明機器人培訓中心 (TM Academy) - Techman Robot Global Training Center">
+    <meta property="og:description" content="Techman Robot 原廠全球培訓中心，提供協作型機器人認證與自動化課程。">
+    <meta property="og:image" content="https://www.academy.tm-robot.com/TC Logo.png">
+    <meta property="og:url" content="https://www.academy.tm-robot.com/">
+    <meta property="og:site_name" content="TM Academy">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "達明機器人培訓中心",
+      "alternateName": ["TM Academy", "Techman Robot Global Training Center"],
+      "url": "https://www.academy.tm-robot.com/",
+      "logo": "https://www.academy.tm-robot.com/TC Logo.png",
+      "description": "Techman Robot 原廠全球培訓中心，提供協作型機器人認證與自動化課程。",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "華亞二路 58-2 號 5 樓",
+        "addressLocality": "龜山區",
+        "addressRegion": "桃園市",
+        "postalCode": "33383",
+        "addressCountry": "TW"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+886-3-328-8350",
+        "contactType": "customer service",
+        "email": "TRI_TC@tm-robot.com"
+      }
+    }
+    </script>
+
+    <link rel="icon" href="TC Logo.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tmGreen: '#77BC1F', 
+                        tmRed: '#E60012',
+                        tmDark: '#2d2d2d',
+                        tmText: '#4b5563',
+                        tmLight: '#f9fafb',
+                        tmBorder: '#e5e7eb',
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+                        noto: ['Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+       .page-section { display: none; animation: fadeIn 0.4s ease-out; }
+       .page-section.active { display: block; }
+       @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+       .nav-item { position: relative; color: #4b5563; transition: color 0.3s; font-weight: 500; }
+       .nav-item:hover, .nav-item.active { color: #77BC1F; font-weight: 700; }
+       .nav-item::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: #77BC1F; transition: width 0.3s; }
+       .nav-item:hover::after, .nav-item.active::after { width: 100%; }
+       .hero-bg { background-color: #f5f5f5; background-image: url('images/banner.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; }
+       
+       /* 漸進式浮現動畫 CSS */
+       .timeline-item { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+       .timeline-item.is-visible { opacity: 1; transform: translateY(0); }
+       .delay-100 { transition-delay: 100ms; }
+       .delay-200 { transition-delay: 200ms; }
+       .delay-300 { transition-delay: 300ms; }
+       .delay-400 { transition-delay: 400ms; }
+    </style>
+    
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+      import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-analytics.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyCftF6eqUrsUzEV7LjF4V1ropN4P2RAzaE",
+        authDomain: "tm-academy-35313.firebaseapp.com",
+        projectId: "tm-academy-35313",
+        storageBucket: "tm-academy-35313.firebasestorage.app",
+        messagingSenderId: "905132453010",
+        appId: "1:905132453010:web:90d0bf5f2663c063d64a4b",
+        measurementId: "G-LRNT2WDWGG"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const analytics = getAnalytics(app);
+    </script>
+</head>
+<body class="font-sans text-tmText bg-white flex flex-col min-h-screen" oncontextmenu="return false;">
+
+    <header class="bg-white/95 backdrop-blur-sm shadow-sm fixed w-full z-50 border-b border-tmBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="/" class="flex-shrink-0 flex items-center cursor-pointer gap-3 route-link" style="pointer-events: auto;">
+                    <img src="TC Logo.png" alt="TC Logo" class="h-10 w-auto">
+                    <span class="text-lg font-bold text-black tracking-wide">
+                        TM Academy
+                    </span>
+                </a>
+                
+                <nav class="hidden lg:flex space-x-8 items-center">
+                    <a href="/about" class="nav-item route-link" data-page="about">About</a>
+                    <a href="/product" class="nav-item route-link" data-page="product">Product</a>
+                    <a href="/certification" class="nav-item route-link" data-page="certification">Certification</a>
+                    <a href="/partnership" class="nav-item route-link" data-page="partnership">Industry-Academy Cooperation</a>
+                    <a href="/competition" class="nav-item route-link" data-page="competition">Competition</a>
+                    <a href="https://moodle.tm-robot.com/mymoodle/login/index.php" target="_blank" rel="noopener noreferrer" class="nav-item flex items-center gap-1 text-tmGreen hover:text-green-700" style="pointer-events: auto;">
+                        <i class="fas fa-graduation-cap"></i> Online Training
+                    </a>
+                    <a href="/contact" class="px-6 py-2 rounded-full border-2 border-tmGreen text-tmGreen font-bold hover:bg-tmGreen hover:text-white transition duration-300 font-noto route-link" data-page="contact">
+                        Contact Us
+                    </a>
+                </nav>
+
+                <div class="lg:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-500 hover:text-tmGreen focus:outline-none p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg font-noto">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
+                <a href="/about" class="text-left py-3 border-b border-gray-100 text-gray-600 route-link">About</a>
+                <a href="/product" class="text-left py-3 border-b border-gray-100 text-gray-600 route-link">Product</a>
+                <a href="/certification" class="text-left py-3 border-b border-gray-100 text-gray-600 route-link">Certification</a>
+                <a href="/partnership" class="text-left py-3 border-b border-gray-100 text-gray-600 route-link">Industry-Academy Cooperation</a>
+                <a href="/competition" class="text-left py-3 border-b border-gray-100 text-gray-600 route-link">Competition</a>
+                <a href="https://moodle.tm-robot.com/mymoodle/login/index.php" target="_blank" rel="noopener noreferrer" class="text-left py-3 border-b border-gray-100 text-tmGreen font-bold"><i class="fas fa-graduation-cap"></i> Online Training</a>
+                <a href="/contact" class="text-left py-3 text-tmGreen font-bold route-link">Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-20">
+
+        <div id="home" class="page-section">
+            <section class="hero-bg h-[300px] md:h-[500px] flex items-center justify-center text-center px-4 relative" aria-label="TM Academy Banner"></section>
+            
+            <section class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <h2 class="text-2xl font-bold text-tmDark">Services</h2>
+                        <div class="w-16 h-1 bg-tmGreen mx-auto mt-4"></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                        <div class="bg-tmLight p-8 rounded-lg text-center hover:shadow-xl transition group border border-transparent hover:border-tmGreen">
+                            <div class="text-tmGreen text-5xl mb-6 group-hover:scale-110 transition duration-300"><i class="fas fa-sitemap"></i></div>
+                            <h3 class="text-xl font-bold mb-4 h-14 flex items-center justify-center">Learning Map & Competency Design</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Develop robot & automation engineers' competency standards according to industry needs. We help schools design the most suitable learning map for students.</p>
+                        </div>
+                        <div class="bg-tmLight p-8 rounded-lg text-center hover:shadow-xl transition group border border-transparent hover:border-tmGreen">
+                            <div class="text-tmGreen text-5xl mb-6 group-hover:scale-110 transition duration-300"><i class="fas fa-chalkboard-teacher"></i></div>
+                            <h3 class="text-xl font-bold mb-4 h-14 flex items-center justify-center">Training Course & Classroom Design</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Help schools design automation learning places, co-teaching by industry leaders, project-based programs, and seed-lecturer training, tailored to space and course characteristics.</p>
+                        </div>
+                        <div class="bg-tmLight p-8 rounded-lg text-center hover:shadow-xl transition group border border-transparent hover:border-tmGreen">
+                            <div class="text-tmGreen text-5xl mb-6 group-hover:scale-110 transition duration-300"><i class="fas fa-certificate"></i></div>
+                            <h3 class="text-xl font-bold mb-4 h-14 flex items-center justify-center">Certification Training & Competition</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Supplies national certification services including: practical training, exam place consultation, and skills competitions.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="py-20 bg-gray-50 text-tmText relative overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 relative z-10">
+                    <h2 class="text-2xl font-bold text-center mb-16 text-tmDark">Testimonials</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="bg-white p-8 rounded-xl border-l-4 border-tmGreen shadow-sm hover:shadow-md transition">
+                            <i class="fas fa-quote-left text-tmGreen text-xl mb-4"></i>
+                            <p class="italic text-gray-600 mb-6 text-sm leading-relaxed">"Thanks to the strong support and assistance of the Techman Robot Training Center, the students of Zhong-Zheng High School can acquire skills through AI courses."</p>
+                            <div><p class="font-bold text-tmDark">Chiang, Hui-chen</p><p class="text-sm text-black">Principal, Taipei Municipal Zhong-zheng Senior High School</p></div>
+                        </div>
+                        <div class="bg-white p-8 rounded-xl border-l-4 border-tmGreen shadow-sm hover:shadow-md transition">
+                            <i class="fas fa-quote-left text-tmGreen text-xl mb-4"></i>
+                            <p class="italic text-gray-600 mb-6 text-sm leading-relaxed">"With the characteristics of intelligence and high integration, TM AI Cobot can be used in various industries from entry to advanced. Thanks to the Techman Robot Training Center!"</p>
+                            <div><p class="font-bold text-tmDark">Dai, Jia-Sheng</p><p class="text-sm text-black">Director, Taichung Municipal Taichung Industrial Senior High School</p></div>
+                        </div>
+                        <div class="bg-white p-8 rounded-xl border-l-4 border-tmGreen shadow-sm hover:shadow-md transition">
+                            <i class="fas fa-quote-left text-tmGreen text-xl mb-4"></i>
+                            <p class="italic text-gray-600 mb-6 text-sm leading-relaxed">"The professional training team and the jointly developed PBL course allow the students of National Taiwan University to experience the actual industrial equipment early."</p>
+                            <div><p class="font-bold text-tmDark">Pei-Chun Lin</p><p class="text-sm text-black">Distinguished Professor and Chair of NTUME</p></div>
+                        </div>
+                        <div class="bg-white p-8 rounded-xl border-l-4 border-tmGreen shadow-sm hover:shadow-md transition">
+                            <i class="fas fa-quote-left text-tmGreen text-xl mb-4"></i>
+                            <p class="italic text-gray-600 mb-6 text-sm leading-relaxed">"TM AI Cobot integrates a vision system, and in recent years, it has introduced AI applications to allow students to actually operate and become more familiar with the most future-oriented compulsory knowledge."</p>
+                            <div><p class="font-bold text-tmDark">Chung-Hsien Kuo</p><p class="text-sm text-black">Professor of NTUME</p></div>
+                        </div>
+                        <div class="bg-white p-8 rounded-xl border-l-4 border-tmGreen shadow-sm hover:shadow-md transition">
+                            <i class="fas fa-quote-left text-tmGreen text-xl mb-4"></i>
+                            <p class="italic text-gray-600 mb-6 text-sm leading-relaxed">"Using ROS combined with TM AI Cobot's built-in vision and rich sample programs makes learning more convenient."</p>
+                            <div><p class="font-bold text-tmDark">Kai-Tai Song</p><p class="text-sm text-black">Professor of Institute of Electrical and Control Engineering at NYTU</p></div>
+                        </div>
+                         <div class="bg-white p-8 rounded-xl border-l-4 border-tmGreen shadow-sm hover:shadow-md transition">
+                            <i class="fas fa-quote-left text-tmGreen text-xl mb-4"></i>
+                            <p class="italic text-gray-600 mb-6 text-sm leading-relaxed">"Born with camera and AI, Techman Robot is giving robots unlimited possibilities!"</p>
+                            <div><p class="font-bold text-tmDark">Gu-Yang Yang</p><p class="text-sm text-black">Professor of Institute of Electrical and Control Engineering of NYCU</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="py-12 bg-white">
+                <div class="max-w-5xl mx-auto px-6">
+                    <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                        <div class="w-full md:w-1/3 flex justify-center shrink-0">
+                            <img src="images/IB.jpg" alt="IB Certification" class="max-w-[220px] md:max-w-[280px] w-full h-auto mix-blend-multiply object-contain">
+                        </div>
+                        <div class="w-full md:w-2/3">
+                            <p class="text-gray-500 text-sm md:text-base leading-relaxed text-justify">
+                                TM Academy’s courses are now officially certified by the International Baccalaureate (IB) for its Career-related Programme (CP).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="about" class="page-section">
+            <section class="py-20 bg-white">
+                <div class="max-w-4xl mx-auto px-4 text-center">
+                    <span class="text-tmGreen font-bold tracking-widest uppercase text-sm">To Be The Best Tech Human</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-tmDark mt-2 mb-8">About TM Academy</h2>
+                    
+                    <p class="text-sm text-gray-600 leading-relaxed mb-12">
+                        TM Academy is a service provided by TM Robot Global Training & Academic Collaboration Center. Professional lecturers train more than 1,000 automation engineers around the world every year, and cultivate these industry professionals to become professional lecturers. In addition, the training center also operates an online knowledge community to provide the immediate services in the education industry through the teaching exchange platform.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-b border-gray-100 py-12 mb-20">
+                        <div>
+                            <div class="text-4xl font-bold text-tmDark mb-2">50+</div>
+                            <div class="text-gray-500">Global Partners</div>
+                            <div class="text-xs text-gray-400 mt-2">Including official IB CRS network</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-tmDark mb-2">1,000+</div>
+                            <div class="text-gray-500">Annual Trainees</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-tmDark mb-2">100%</div>
+                            <div class="text-gray-500">professional lecturers</div>
+                        </div>
+                    </div>
+
+                    <div class="text-left">
+                        <h3 class="text-2xl font-bold text-tmDark mb-8 border-l-4 border-tmGreen pl-4">Latest News</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <!-- 新增新聞：達明攜手 NVIDIA -->
+                            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
+                                <div class="h-48 bg-gray-200">
+                                    <img src="images/news_20260819.jpg" alt="News Image 20260819" class="w-full h-full object-cover">
+                                </div>
+                                <div class="p-6">
+                                    <span class="text-xs font-bold text-tmGreen mb-2 block">2026.8.21</span>
+                                    <h4 class="text-lg font-bold mb-4 leading-snug">達明攜手 NVIDIA 匯聚台灣頂尖人形機器人學研能量</h4>
+                                    <a href="https://money.udn.com/money/story/5612/9705771" target="_blank" rel="noopener noreferrer" class="text-tmGreen font-bold text-sm hover:underline">Read More</a>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
+                                <div class="h-48 bg-gray-200">
+                                    <img src="images/news_20260205.jpg" alt="News Image 20260205" class="w-full h-full object-cover">
+                                </div>
+                                <div class="p-6">
+                                    <span class="text-xs font-bold text-tmGreen mb-2 block">2026.02.05</span>
+                                    <h4 class="text-lg font-bold mb-4 leading-snug">從興趣與能力出發，拓展在地多元技職人才</h4>
+                                    <a href="https://www.gvm.com.tw/article/127840" target="_blank" rel="noopener noreferrer" class="text-tmGreen font-bold text-sm hover:underline">Read More</a>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
+                                <div class="h-48 bg-gray-200">
+                                    <img src="images/news6.jpg" alt="News Image 6" class="w-full h-full object-cover">
+                                </div>
+                                <div class="p-6">
+                                    <span class="text-xs font-bold text-tmGreen mb-2 block">2026.1.6</span>
+                                    <h4 class="text-lg font-bold mb-4 leading-snug">三重商工啟用「AI 5.0人機協作育才中心」，空間設計具體化職人精神</h4>
+                                    <a href="https://news.ltn.com.tw/news/life/breakingnews/5300910" target="_blank" class="text-tmGreen font-bold text-sm hover:underline">Read More</a>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
+                                <div class="h-48 bg-gray-200">
+                                    <img src="images/news_20251030.jpg" alt="News Image 20251030" class="w-full h-full object-cover">
+                                </div>
+                                <div class="p-6">
+                                    <span class="text-xs font-bold text-tmGreen mb-2 block">2025.10.30</span>
+                                    <h4 class="text-lg font-bold mb-4 leading-snug">AI智慧圖書館來了！達明打造「AI機器人預約自助取書系統」</h4>
+                                    <a href="https://money.udn.com/money/story/11162/9106515" target="_blank" rel="noopener noreferrer" class="text-tmGreen font-bold text-sm hover:underline">Read More</a>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
+                                <div class="h-48 bg-gray-200">
+                                    <img src="images/news5.jpg" alt="News Image 5" class="w-full h-full object-cover">
+                                </div>
+                                <div class="p-6">
+                                    <span class="text-xs font-bold text-tmGreen mb-2 block">2025.09.16</span>
+                                    <h4 class="text-lg font-bold mb-4 leading-snug">從競賽到能力檢定，達明機器人助攻產學接軌</h4>
+                                    <a href="https://money.udn.com/money/story/5612/9008960?fbclid=IwY2xjawPJiOFleHRuA2FlbQIxMQBzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEezwBvN_DIA8Vy3Y5seLGtk7WnAFKraGef4BzXLaY_1yKztI_9otpdORNExtE_aem_8z1NfJXUwtCx__KaVnM7tg" target="_blank" class="text-tmGreen font-bold text-sm hover:underline">Read More</a>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
+                                <div class="h-48 bg-gray-200">
+                                    <img src="images/news4.jpg" alt="News Image 4" class="w-full h-full object-cover">
+                                </div>
+                                <div class="p-6">
+                                    <span class="text-xs font-bold text-tmGreen mb-2 block">2025.07.09</span>
+                                    <h4 class="text-lg font-bold mb-4 leading-snug">桃園「智慧AI科學教育中心」揭牌，整合三大教育核心</h4>
+                                    <a href="https://money.udn.com/money/story/7307/8861419?fbclid=IwY2xjawPJiPVleHRuA2FlbQIxMABicmlkETFvOGI2Q3Z5SnhlVkwyQUVCc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHnfk9XEWvSBsqe80mw3KioKHalcc_SciekZiL7IgkO2-txwCiuZPcWsr1_eh_aem_LPMpHIu2ydmRgkOMgVGtOg" target="_blank" class="text-tmGreen font-bold text-sm hover:underline">Read More</a>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
+                                <div class="h-48 bg-gray-200">
+                                    <img src="images/news3.jpg" alt="News Image 3" class="w-full h-full object-cover">
+                                </div>
+                                <div class="p-6">
+                                    <span class="text-xs font-bold text-tmGreen mb-2 block">2024.11.29</span>
+                                    <h4 class="text-lg font-bold mb-4 leading-snug">達明機器人首次受邀參與教育部主辦的 113 年全國高級中等學校技藝競賽</h4>
+                                    <a href="https://www.ctee.com.tw/news/20241129701361-431203?utm_source=facebook&utm_medium=post&fbclid=IwY2xjawHHUiZleHRuA2FlbQIxMQABHRyNvUWWAKS_LMC2Bc9gCN-IRZjbNIHLBPkHUjPuyKmu4TE-WileR16Ftg_aem_9DrF66LU_qHunEDCl3FqWA" target="_blank" class="text-tmGreen font-bold text-sm hover:underline">Read More</a>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
+                                <div class="h-48 bg-gray-200">
+                                    <img src="images/news2.jpg" alt="News Image 2" class="w-full h-full object-cover">
+                                </div>
+                                <div class="p-6">
+                                    <span class="text-xs font-bold text-tmGreen mb-2 block">2023.12.14</span>
+                                    <h4 class="text-lg font-bold mb-4 leading-snug">達明機器人攜手台中智慧製造技術教學中心，辦理成果發表會</h4>
+                                    <a href="https://www.ctee.com.tw/news/20231214701602-431203" target="_blank" class="text-tmGreen font-bold text-sm hover:underline">Read More</a>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
+                                <div class="h-48 bg-gray-200">
+                                    <img src="images/news1.jpg" alt="News Image 1" class="w-full h-full object-cover">
+                                </div>
+                                <div class="p-6">
+                                    <span class="text-xs font-bold text-tmGreen mb-2 block">2023.10.23</span>
+                                    <h4 class="text-lg font-bold mb-4 leading-snug">達明機器人與陽明交大共同研發混合實境(MR)機器人於ROSCon'2023展出</h4>
+                                    <a href="https://www.ctee.com.tw/news/20231023701698-431201" target="_blank" class="text-tmGreen font-bold text-sm hover:underline">Read More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="product" class="page-section">
+            <section class="py-20 bg-tmLight">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="text-center mb-12">
+                        <span class="text-tmGreen font-bold tracking-widest uppercase text-sm">Educational Solution</span>
+                        <h2 class="text-3xl font-bold text-tmDark mt-2">Robot Training Kit</h2>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                        <div class="grid grid-cols-1 lg:grid-cols-2">
+                            
+                            <div class="bg-gray-100 p-10 lg:p-24 flex items-center justify-center">
+                                <a href="https://youtu.be/tONJIPHYGdM?si=dHW5B-88V02xuL-G" target="_blank" rel="noopener noreferrer" class="block w-full h-full group relative rounded-lg overflow-hidden shadow-lg">
+                                    <img src="images/product_kit_transparent.png" alt="Watch TM Robot Training Kit Video" class="w-full h-full object-contain group-hover:scale-105 transition duration-500">
+                                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition flex items-center justify-center">
+                                        <div class="bg-tmGreen/90 text-white rounded-full p-5 pl-6 group-hover:scale-110 transition shadow-lg">
+                                            <i class="fas fa-play text-4xl"></i>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            
+                            <div class="p-10 lg:p-16 flex flex-col justify-center">
+                                <p class="text-gray-600 mb-8 leading-relaxed">
+                                    TM Robot Training Kit continues the spirit of modular and adaptive setup design, a hands-on platform built for teaching. Its modular structure with a complete teaching plans, materials, and learning videos, empowering teachers to build practical materials that match the curriculum rapidly.
+                                    <br><br>
+                                    Besides applying in regular teaching, we envision the TM Training Kit as a versatile extensions for students, starting from research projects, competition prep, and building a comprehensive learning experience that integrates theory with practice.
+                                </p>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    <div class="flex items-start">
+                                        <div class="bg-tmGreen/10 p-3 rounded-full mr-4 text-tmGreen">
+                                            <i class="fas fa-eye"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-tmDark">Built-in Vision</h4>
+                                            <p class="text-sm text-gray-500 mt-1">Integrated camera system for pattern matching, barcode reading, and color classification.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="bg-tmGreen/10 p-3 rounded-full mr-4 text-tmGreen">
+                                            <i class="fas fa-project-diagram"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-tmDark">TMflow Software</h4>
+                                            <p class="text-sm text-gray-500 mt-1">Graphical programming interface that makes learning logic and automation easy.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="bg-tmGreen/10 p-3 rounded-full mr-4 text-tmGreen">
+                                            <i class="fas fa-shield-alt"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-tmDark">Safe & Collaborative</h4>
+                                            <p class="text-sm text-gray-500 mt-1">Compliant with ISO 10218-1 & ISO/TS 15066 safety standards for human-robot interaction.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="bg-tmGreen/10 p-3 rounded-full mr-4 text-tmGreen">
+                                            <i class="fas fa-plug"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-tmDark">Plug & Play</h4>
+                                            <p class="text-sm text-gray-500 mt-1">Ready to use out of the box with standard 100-240V power supply.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <a href="/contact" class="bg-tmDark text-white px-8 py-3 rounded-lg font-bold hover:bg-black transition w-fit mx-auto block route-link" data-page="contact">
+                                    Get a Quote
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="certification" class="page-section">
+            <section class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <img src="images/檢定款.png" alt="AI 協作型機器人能力檢定 AI Collaborative Robot Competency Certification" class="mx-auto w-full max-w-5xl mb-6">
+                        <p class="text-sm text-gray-500 mt-6 max-w-4xl mx-auto text-justify leading-relaxed">
+                            隨著工業 4.0 的迅速發展，全球對於協作型機器人技術專才的需求正以倍數增長，尤其是在機械手臂的操控、設計、整合等領域，企業對專業技術人才的渴求益發迫切。為了滿足這項需求，達明機器人培訓中心特別推出「AI 協作型機器人能力檢定」，透過系統化的教學與檢定機制，評估學員的學習成果，確保技術能力符合業界標準。此檢定不僅提升學生的實務能力，增加產學鏈結，還能有效填補技術人力缺口，助力學生在未來職場中脫穎而出，成為產業中不可或缺的技術人才。
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:border-tmGreen hover:shadow-xl transition group relative overflow-hidden">
+                            <div class="absolute top-0 right-0 bg-gray-100 text-gray-500 text-xs font-bold px-3 py-1 rounded-bl-lg">Primary</div>
+                            <div class="w-14 h-14 bg-green-50 rounded-full flex items-center justify-center text-tmGreen text-2xl mb-6">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-tmDark mb-2">初級</h3>
+                            <div class="h-1 w-10 bg-gray-200 mb-4 group-hover:bg-tmGreen transition"></div>
+                            <ul class="text-sm text-gray-500 space-y-3 mb-8">
+                                <li class="flex items-center"><i class="fas fa-check text-tmGreen mr-2"></i> 硬體架設與組裝</li>
+                                <li class="flex items-center"><i class="fas fa-check text-tmGreen mr-2"></i> 協作型手臂安規 – 基礎</li>
+                                <li class="flex items-center"><i class="fas fa-check text-tmGreen mr-2"></i> 程式編寫與邏輯 – 基礎</li>
+                                <li class="flex items-center"><i class="fas fa-check text-tmGreen mr-2"></i> 視覺與影像處理 – 基礎</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:border-tmGreen hover:shadow-xl transition group relative overflow-hidden">
+                            <div class="absolute top-0 right-0 bg-blue-50 text-blue-600 text-xs font-bold px-3 py-1 rounded-bl-lg">Intermediate</div>
+                            <div class="w-14 h-14 bg-blue-50 rounded-full flex items-center justify-center text-blue-500 text-2xl mb-6">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-tmDark mb-2">中級</h3>
+                            <div class="h-1 w-10 bg-gray-200 mb-4 group-hover:bg-tmGreen transition"></div>
+                            <ul class="text-sm text-gray-500 space-y-3 mb-8">
+                                <li class="flex items-center"><i class="fas fa-check text-tmGreen mr-2"></i> 程式編寫與邏輯 – 中等</li>
+                                <li class="flex items-center"><i class="fas fa-check text-tmGreen mr-2"></i> 視覺與影像處理 – 中等</li>
+                                <li class="flex items-center"><i class="fas fa-check text-tmGreen mr-2"></i> 網路通訊協定 – 基礎</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:border-tmGreen hover:shadow-xl transition group relative overflow-hidden">
+                            <div class="absolute top-0 right-0 bg-purple-50 text-purple-600 text-xs font-bold px-3 py-1 rounded-bl-lg">Advanced</div>
+                            <div class="w-14 h-14 bg-purple-50 rounded-full flex items-center justify-center text-purple-500 text-2xl mb-6">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-tmDark mb-2">高級</h3>
+                            <div class="h-1 w-10 bg-gray-200 mb-4 group-hover:bg-tmGreen transition"></div>
+                            <ul class="text-sm text-gray-500 space-y-3 mb-8">
+                                <li class="flex items-center"><i class="fas fa-check text-tmGreen mr-2"></i> 程式編寫與邏輯 – 進階</li>
+                                <li class="flex items-center"><i class="fas fa-check text-tmGreen mr-2"></i> 視覺與影像處理 – 進階</li>
+                                <li class="flex items-center"><i class="fas fa-check text-tmGreen mr-2"></i> 網路通訊協定 – 中等</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-20 border-t border-gray-200 pt-16">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                            <div>
+                                <h3 class="text-2xl font-bold text-tmDark mb-6 border-l-4 border-tmGreen pl-4">資源下載</h3>
+                                <div class="space-y-6">
+                                    <div>
+                                        <a href="https://drive.google.com/file/d/1lY2IHrs0d4XhghHyo_8qTv4LZzuGXt-O/view?usp=drive_link?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-tmDark text-white px-6 py-3 rounded hover:bg-black transition">
+                                            <i class="fas fa-download mr-2"></i> 簡章下載
+                                        </a>
+                                    </div>
+                                    
+                                    <div class="pt-6">
+                                        <h4 class="text-lg font-bold text-tmDark mb-4">通過檢定名單</h4>
+                                        <div class="flex flex-wrap gap-4">
+                                            <a href="https://docs.google.com/spreadsheets/d/14avX9B_W4P9r0nHL0LXFgTDNr1444Sx_8pbKoJ-vgyk/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="bg-white border border-gray-300 text-gray-700 px-6 py-2 rounded hover:border-tmGreen hover:text-tmGreen transition">
+                                                初級
+                                            </a>
+                                            <a href="https://docs.google.com/spreadsheets/d/18WJH_p351MAVYp_R82R7bG_9yq-KkC4exEUZtY2aE4c/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="bg-white border border-gray-300 text-gray-700 px-6 py-2 rounded hover:border-tmGreen hover:text-tmGreen transition">
+                                                中級
+                                            </a>
+                                            <a href="#" class="bg-white border border-gray-300 text-gray-400 px-6 py-2 rounded cursor-not-allowed" title="即將開放">
+                                                高級
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                                                <h3 class="text-2xl font-bold text-tmDark mb-6 border-l-4 border-tmGreen pl-4">全國認證之合格場域</h3>
+
+                                <div id="certification-site-directory" class="bg-gray-50 p-5 rounded-xl border border-gray-100">
+                                    <label for="certification-site-search" class="sr-only">搜尋學校或縣市</label>
+                                    <div class="relative mb-4">
+                                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true"></i>
+                                        <input id="certification-site-search" type="search" placeholder="搜尋學校或縣市" autocomplete="off" class="w-full bg-white border border-gray-200 rounded-lg py-3 pl-11 pr-4 text-sm focus:border-tmGreen focus:ring-1 focus:ring-tmGreen focus:outline-none">
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <p class="text-xs font-bold text-gray-500 mb-2">地區</p>
+                                        <div class="flex flex-wrap gap-2" role="group" aria-label="依地區篩選">
+                                            <button type="button" data-cert-region="全部" aria-pressed="true" class="certification-filter-btn border border-tmGreen bg-tmGreen text-white text-sm px-3 py-2 rounded-full transition">全部</button>
+                                            <button type="button" data-cert-region="北部" aria-pressed="false" class="certification-filter-btn border border-gray-200 bg-white text-gray-600 text-sm px-3 py-2 rounded-full transition hover:border-tmGreen">北部</button>
+                                            <button type="button" data-cert-region="中部" aria-pressed="false" class="certification-filter-btn border border-gray-200 bg-white text-gray-600 text-sm px-3 py-2 rounded-full transition hover:border-tmGreen">中部</button>
+                                            <button type="button" data-cert-region="南部" aria-pressed="false" class="certification-filter-btn border border-gray-200 bg-white text-gray-600 text-sm px-3 py-2 rounded-full transition hover:border-tmGreen">南部</button>
+                                            <button type="button" data-cert-region="東部及離島" aria-pressed="false" class="certification-filter-btn border border-gray-200 bg-white text-gray-600 text-sm px-3 py-2 rounded-full transition hover:border-tmGreen">東部及離島</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-5">
+                                        <p class="text-xs font-bold text-gray-500 mb-2">認證級別</p>
+                                        <div class="flex flex-wrap gap-2" role="group" aria-label="依認證級別篩選">
+                                            <button type="button" data-cert-level="全部" aria-pressed="true" class="certification-filter-btn border border-tmGreen bg-tmGreen text-white text-sm px-3 py-2 rounded-full transition">全部</button>
+                                            <button type="button" data-cert-level="初級" aria-pressed="false" class="certification-filter-btn border border-gray-200 bg-white text-gray-600 text-sm px-3 py-2 rounded-full transition hover:border-tmGreen">初級</button>
+                                            <button type="button" data-cert-level="中級" aria-pressed="false" class="certification-filter-btn border border-gray-200 bg-white text-gray-600 text-sm px-3 py-2 rounded-full transition hover:border-tmGreen">中級</button>
+                                            <button type="button" data-cert-level="高級" aria-pressed="false" class="certification-filter-btn border border-gray-200 bg-white text-gray-600 text-sm px-3 py-2 rounded-full transition hover:border-tmGreen">高級</button>
+                                            <button type="button" data-cert-level="機構版" aria-pressed="false" class="certification-filter-btn border border-gray-200 bg-white text-gray-600 text-sm px-3 py-2 rounded-full transition hover:border-tmGreen">機構版</button>
+                                        </div>
+                                    </div>
+
+                                    <p id="certification-site-status" class="text-sm text-gray-500 mb-3" aria-live="polite">場域資料載入中…</p>
+                                    <div id="certification-site-list" class="space-y-3" aria-live="polite"></div>
+                                    <noscript><p class="text-sm text-red-600">請啟用 JavaScript 以查看合格場域名單。</p></noscript>
+                                </div>
+
+                                <script>
+                                (() => {
+                                    const spreadsheetId = '1pUwzP4HqYLd3cwnMED1IPdMJAlZ7y3zTqzR_Gkwt890';
+                                    const sheetGid = '0';
+                                    // 按欄名解析，避免新增欄位造成顯示與排序錯位。
+                                    const query = 'select *';
+                                    const sheetUrl = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?gid=${sheetGid}&headers=1&tqx=out:json&tq=${encodeURIComponent(query)}`;
+
+                                    const fallbackSites = [
+    {
+        "id": "TPE001",
+        "schoolName": "臺北市立南港高級工業職業學校",
+        "county": "臺北市",
+        "region": "北部",
+        "levels": [
+            "初級",
+            "中級",
+            "高級"
+        ],
+        "order": 1.0
+    },
+    {
+        "id": "TPE002",
+        "schoolName": "桃園市世紀綠能工商高級中等學校",
+        "county": "桃園市",
+        "region": "北部",
+        "levels": [
+            "初級"
+        ],
+        "order": 2.0
+    },
+    {
+        "id": "TPE003",
+        "schoolName": "桃園市立永豐高級中等學校",
+        "county": "桃園市",
+        "region": "北部",
+        "levels": [
+            "初級"
+        ],
+        "order": 3.0
+    },
+    {
+        "id": "TXG004",
+        "schoolName": "勞動部勞動力發展署_中彰投分署",
+        "county": "臺中市",
+        "region": "中部",
+        "levels": [
+            "機構版"
+        ],
+        "order": 4.0
+    },
+    {
+        "id": "TXG002",
+        "schoolName": "修平科技大學",
+        "county": "臺中市",
+        "region": "中部",
+        "levels": [
+            "初級",
+            "中級",
+            "高級"
+        ],
+        "order": 5.0
+    },
+    {
+        "id": "TXG001",
+        "schoolName": "臺中市立臺中工業高級中等學校",
+        "county": "臺中市",
+        "region": "中部",
+        "levels": [
+            "初級",
+            "中級",
+            "高級"
+        ],
+        "order": 6.0
+    },
+    {
+        "id": "TXG003",
+        "schoolName": "臺中市立沙鹿工業高級中等學校",
+        "county": "臺中市",
+        "region": "中部",
+        "levels": [
+            "初級"
+        ],
+        "order": 7.0
+    },
+    {
+        "id": "TNN001",
+        "schoolName": "南臺科技大學",
+        "county": "臺南市",
+        "region": "南部",
+        "levels": [
+            "初級",
+            "中級",
+            "高級"
+        ],
+        "order": 8.0
+    },
+    {
+        "id": "TNN003",
+        "schoolName": "崑山科技大學",
+        "county": "臺南市",
+        "region": "南部",
+        "levels": [
+            "初級",
+            "中級",
+            "高級"
+        ],
+        "order": 9.0
+    },
+    {
+        "id": "TNN002",
+        "schoolName": "國立臺南高級海事水產職業學校",
+        "county": "臺南市",
+        "region": "南部",
+        "levels": [
+            "初級"
+        ],
+        "order": 10.0
+    },
+    {
+        "id": "KHH001",
+        "schoolName": "高雄市立高雄高級工業職業學校",
+        "county": "高雄市",
+        "region": "南部",
+        "levels": [
+            "初級",
+            "中級",
+            "高級"
+        ],
+        "order": 11.0
+    }
+];
+
+                                    const searchInput = document.getElementById('certification-site-search');
+                                    const listElement = document.getElementById('certification-site-list');
+                                    const statusElement = document.getElementById('certification-site-status');
+                                    const regionButtons = document.querySelectorAll('[data-cert-region]');
+                                    const levelButtons = document.querySelectorAll('[data-cert-level]');
+
+                                    let sites = fallbackSites;
+                                    let usingFallback = true;
+                                    let activeRegion = '全部';
+                                    let activeLevel = '全部';
+
+                                    const normalize = value => String(value || '').toLowerCase().replace(/臺/g, '台').replace(/\s+/g, '');
+
+                                    function createElement(tag, className, text) {
+                                        const element = document.createElement(tag);
+                                        element.className = className;
+                                        if (text !== undefined) element.textContent = text;
+                                        return element;
+                                    }
+
+                                    function setButtonGroup(buttons, selectedValue, dataKey) {
+                                        buttons.forEach(button => {
+                                            const selected = button.dataset[dataKey] === selectedValue;
+                                            button.setAttribute('aria-pressed', String(selected));
+                                            button.classList.toggle('bg-tmGreen', selected);
+                                            button.classList.toggle('text-white', selected);
+                                            button.classList.toggle('border-tmGreen', selected);
+                                            button.classList.toggle('bg-white', !selected);
+                                            button.classList.toggle('text-gray-600', !selected);
+                                            button.classList.toggle('border-gray-200', !selected);
+                                        });
+                                    }
+
+                                    function badgeClass(level) {
+                                        if (level === '機構版') return 'bg-purple-50 text-purple-700';
+                                        if (level === '中級') return 'bg-blue-50 text-blue-700';
+                                        if (level === '高級') return 'bg-orange-50 text-orange-700';
+                                        return 'bg-green-50 text-green-700';
+                                    }
+
+                                    function renderSites() {
+                                        const keyword = normalize(searchInput.value);
+                                        const filtered = sites.filter(site => {
+                                            const searchable = normalize(`${site.schoolName}${site.county}${site.region}${site.id}`);
+                                            const matchesKeyword = !keyword || searchable.includes(keyword);
+                                            const matchesRegion = activeRegion === '全部' || site.region === activeRegion;
+                                            const matchesLevel = activeLevel === '全部' || site.levels.includes(activeLevel);
+                                            return matchesKeyword && matchesRegion && matchesLevel;
+                                        });
+
+                                        listElement.replaceChildren();
+                                        statusElement.textContent = `共 ${filtered.length} 個合格場域` + (usingFallback ? '・雲端資料尚未同步，顯示 2026/10/14 備份' : '');
+
+                                        if (filtered.length === 0) {
+                                            listElement.append(createElement('p', 'bg-white border border-gray-200 rounded-lg p-6 text-center text-sm text-gray-500', '找不到符合條件的場域'));
+                                            return;
+                                        }
+
+                                        filtered.forEach(site => {
+                                            const card = createElement('article', 'bg-white border border-gray-200 rounded-lg p-4 hover:border-tmGreen hover:shadow-sm transition');
+                                            const location = createElement('p', 'text-xs text-gray-500 mb-1', `${site.county}・${site.region}`);
+                                            const name = createElement('h4', 'font-bold text-tmDark leading-relaxed', site.schoolName);
+                                            const badges = createElement('div', 'flex flex-wrap gap-2 mt-3');
+
+                                            site.levels.forEach(level => {
+                                                badges.append(createElement('span', `text-xs font-medium px-2 py-1 rounded ${badgeClass(level)}`, level));
+                                            });
+
+                                            card.append(location, name, badges);
+                                            listElement.append(card);
+                                        });
+                                    }
+
+                                    function parseSheetResponse(text) {
+                                        const start = text.indexOf('{');
+                                        const end = text.lastIndexOf('}');
+                                        if (start === -1 || end === -1) throw new Error('Invalid spreadsheet response');
+
+                                        const payload = JSON.parse(text.slice(start, end + 1));
+                                        if (payload.status === 'error' || !payload.table) throw new Error('Spreadsheet query failed');
+
+                                        const columns = new Map(payload.table.cols.map((column, index) => [
+                                            String(column.label || '').replace(/^\uFEFF/, '').trim(), index
+                                        ]));
+                                        const required = ['編號', '學校名稱', '縣市', '地區', '初級', '中級', '高級', '顯示', '排序'];
+                                        const missing = required.filter(name => !columns.has(name));
+                                        if (missing.length) throw new Error(`缺少欄位：${missing.join('、')}`);
+                                        const enabled = value => value === true || value === 1 ||
+                                            ['true', '1', '是', 'yes', '✓'].includes(String(value ?? '').trim().toLowerCase());
+                                        return (payload.table.rows || []).flatMap(row => {
+                                            const value = name => row.c?.[columns.get(name)]?.v ?? '';
+                                            if (!enabled(value('顯示'))) return [];
+                                            const schoolName = String(value('學校名稱')).trim();
+                                            if (!schoolName) return [];
+                                            const rawOrder = value('排序');
+                                            const order = Number(rawOrder);
+                                            return [{
+                                                id: String(value('編號')).trim(),
+                                                schoolName,
+                                                county: String(value('縣市')).trim(),
+                                                region: String(value('地區')).trim(),
+                                                levels: ['初級', '中級', '高級', '機構版'].filter(name => enabled(value(name))),
+                                                order: String(rawOrder).trim() !== '' && Number.isFinite(order) ? order : 9999
+                                            }];
+                                        }).sort((a, b) => a.order - b.order);
+                                    }
+
+                                    async function loadSites() {
+                                        renderSites();
+
+                                        try {
+                                            const response = await fetch(sheetUrl, { cache: 'no-store' });
+                                            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                                            const liveSites = parseSheetResponse(await response.text());
+                                            sites = liveSites;
+                                            usingFallback = false;
+                                            renderSites();
+                                        } catch (error) {
+                                            console.warn('Certification sites could not be synchronized. Showing fallback data.', error);
+                                            usingFallback = true;
+                                            renderSites();
+                                        }
+                                    }
+
+                                    searchInput.addEventListener('input', renderSites);
+
+                                    regionButtons.forEach(button => {
+                                        button.addEventListener('click', () => {
+                                            activeRegion = button.dataset.certRegion;
+                                            setButtonGroup(regionButtons, activeRegion, 'certRegion');
+                                            renderSites();
+                                        });
+                                    });
+
+                                    levelButtons.forEach(button => {
+                                        button.addEventListener('click', () => {
+                                            activeLevel = button.dataset.certLevel;
+                                            setButtonGroup(levelButtons, activeLevel, 'certLevel');
+                                            renderSites();
+                                        });
+                                    });
+
+                                    loadSites();
+                                })();
+                                </script>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <div id="partnership" class="page-section">
+            <section class="py-20 bg-tmLight">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-bold text-tmDark">Industry-Academy Cooperation</h2>
+                        <p class="text-gray-500 mt-4">Our Academic Partners</p>
+                    </div>
+
+                    <div class="mb-24">
+                        <h3 class="text-2xl font-bold text-tmDark mb-8 text-center">Global case studies sharing</h3>
+                        
+                        <div class="bg-white p-10 rounded-2xl shadow-sm border border-gray-100">
+                            <div class="flex flex-col md:flex-row gap-12 items-center mb-12">
+                                <div class="w-full md:w-1/3 flex flex-col items-center gap-8">
+                                    <img src="images/_Telamon_Corporate.png" alt="Telamon Robotics" class="h-12 w-auto object-contain">
+                                    <a href="https://mep.purdue.edu/services/digital-manufacturing-technology-center-dmtc/" target="_blank" rel="noopener noreferrer">
+                                        <img src="images/Purdue University.png" alt="Purdue University" class="h-20 w-auto object-contain hover:opacity-80 transition">
+                                    </a>
+                                </div>
+                                <div class="w-full md:w-2/3 text-sm text-gray-600 leading-relaxed space-y-4">
+                                    <p>Telamon Robotics, in partnership with Purdue University Manufacturing Extension Partnership (MEP), launched the Digital Manufacturing Technology Center (DMTC) in Carmel, IN, to showcase Industry 4.0 technologies aimed at boosting the competitiveness of Indiana manufacturers. The center provides demonstrations, workforce training, hands-on simulations, and technology deployment support.</p>
+                                    <p>Stephanie Kim, President of Telamon Robotics, highlighted their collaboration with industry leaders like OnRobot, Vention, and Purdue MEP to bring advanced manufacturing technologies, including collaborative robotics, to small and mid-sized Indiana businesses. Telamon Robotics, a U.S. distributor and integrator of Techman Robots, plays a key role in offering customized solutions and training to help manufacturers adopt these technologies effectively.</p>
+                                    <p>The DMTC will host ongoing technology demonstrations and training events to help manufacturers, especially small ones, implement cost-effective solutions with minimal investment and maintenance.</p>
+                                    <p>Telamon Robotics is a key player in integrating Techman Robots into manufacturing environments, providing global services to enhance automation and productivity.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="w-full aspect-video bg-black rounded-lg overflow-hidden shadow-lg">
+                                <iframe class="w-full h-full" src="https://www.youtube.com/embed/PMJKjcjkXJI?si=YourParams" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-24">
+                        <div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition border border-gray-100 flex flex-col">
+                            <div class="h-64 bg-gray-200">
+                                <img src="images/launchboard.jpg" alt="LaunchBoard" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <h4 class="text-xl font-bold text-tmDark mb-4">LaunchBoard</h4>
+                                <p class="text-sm text-gray-600 mb-6 flex-grow">
+                                    In the collaborative workspace of Launchboard Learning, the most striking feature is the TM Robot with its iconic built-in vision system. This isn't just a display of high-tech gear; it is the cornerstone of Launchboard’s curriculum: transforming "Industry 4.0" from a textbook concept into a tangible reality.
+                                </p>
+                                <a href="https://launchboardlearning.com/#projects" target="_blank" rel="noopener noreferrer" class="text-tmGreen font-bold hover:underline">Learn more</a>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition border border-gray-100 flex flex-col">
+                            <div class="h-64 bg-gray-200">
+                                <img src="images/c0527_01.jpg" alt="Western Sydney University" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <h4 class="text-xl font-bold text-tmDark mb-4">Western Sydney University</h4>
+                                <h5 class="text-sm font-bold text-tmGreen mb-2">Accelerating Advanced Manufacturing in Oceania : OMRON Opens New Proof of Concept Centre in Sydney</h5>
+                                <p class="text-sm text-gray-600 mb-6 flex-grow">
+                                    Accelerating Advanced Manufacturing in Oceania We’re thrilled to announce the official launch of the OMRON Proof of Concept (PoC) Centre — first in Oceania, and the only one globally co-located on a university campus, at Western Sydney University’s Engineering Innovation Hub in Parramatta.
+                                    This milestone joins OMRON’s global network of 45 Automation Centres and PoC Labs, delivering cutting-edge robotics, AI, IoT, machine vision, smart manufacturing solutions tailored to local industry needs.
+                                    The Centre is designed to: De-risk innovation、Strengthen sovereign manufacturing、Connect industry with future-ready STEM talent、Enable real-world R&D and co-credentialed training
+                                </p>
+                                <a href="https://lihi.cc/yPhCB" target="_blank" rel="noopener noreferrer" class="text-tmGreen font-bold hover:underline">Learn more</a>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition border border-gray-100 flex flex-col">
+                            <div class="h-64 bg-gray-200">
+                                <img src="images/031DF13F-28DB-4D76-BF43-9B0865A8EA7D.jpg" alt="Experience College Rotterdam" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <h4 class="text-xl font-bold text-tmDark mb-4">Experience College Rotterdam</h4>
+                                <p class="text-sm text-gray-600 mb-6 flex-grow">
+                                    At Hogeschool Rotterdam, the cobots are used for a variety of purposes related to education and applied research. These cobots are integrated into the curriculum to help students gain hands-on experience in robotics, automation, and smart manufacturing technologies.
+                                    Students use the cobots for practical exercises in programming, troubleshooting, and process optimization.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition border border-gray-100 flex flex-col">
+                            <div class="h-64 bg-gray-200">
+                                <img src="images/e.jpg" alt="Hogeschool Rotterdam" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <h4 class="text-xl font-bold text-tmDark mb-4">Hogeschool Rotterdam</h4>
+                                <p class="text-sm text-gray-600 mb-6 flex-grow">
+                                    Experience College Rotterdam is a university of applied sciences, with students aged 17 to 25. The institution currently operates four TM AI Cobots. Valk Welding has a strong relationship with this university. 
+                                    They uses cobots primarily for educational and training purposes. These robots provide students with hands-on experience in automation, robotics, and advanced manufacturing technologies. They allow students to learn how to program, operate, and integrate collaborative robots into real-world processes. Cobots are also used in practical demonstrations to show how robotics can enhance efficiency and precision in various industries. The goal is to equip students with the skills needed to work with cutting-edge automation systems, preparing them for careers in the rapidly evolving tech and manufacturing sectors.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition border border-gray-100 flex flex-col">
+                            <div class="h-64 bg-gray-200">
+                                <img src="images/Vincennes University_4.jpg" alt="Vincennes University" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow">
+                                <h4 class="text-xl font-bold text-tmDark mb-4">Vincennes University</h4>
+                                <h5 class="text-sm font-bold text-tmGreen mb-2">Vincennes University collaborative robot technology gives students a competitive edge</h5>
+                                <p class="text-sm text-gray-600 mb-6 flex-grow">
+                                    Vincennes University (VU) is a national leader in collaborative robot (cobot) technology, preparing students for careers in industries like manufacturing, medical, and aviation. The university has established the Center for Applied Robotics and Automation (CARA), which houses its largest cobot lab, with support from a Lilly Endowment Inc. grant and in partnership with Telamon Robotics, a key distributor of Techman Robots.
+                                    VU integrates Techman Robots into its curriculum, helping students gain hands-on experience with cobots that work safely alongside humans. Through this collaboration, VU students will be better prepared for future jobs in Industry 4.0 and smart manufacturing.
+                                    The university’s programs, including Welding, Precision Machining, and Product Design, will feature cobot training to ensure students are equipped with the skills needed to excel in a rapidly changing technological landscape. VU’s partnership with Telamon Robotics supports this initiative, providing students with a competitive edge in the workforce.
+                                </p>
+                                <a href="https://www.vinu.edu/cara.html" target="_blank" rel="noopener noreferrer" class="text-tmGreen font-bold hover:underline">Learn more</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-20">
+                        <h3 class="text-2xl font-bold text-tmDark mb-6 text-center">Academic Partners in Taiwan</h3>
+                        <p class="text-sm text-gray-600 text-center max-w-4xl mx-auto mb-16">
+                            From teacher training, industry-university integration, student learning courses, national competitions, automation professional certificates, etc., all of our partners conduct end-to-end cross-field talent training, and introduce industry modules and experience to cultivate cross-field system integration talents for the industry.
+                        </p>
+
+                        <div class="mb-16">
+                            <h4 class="text-lg font-bold text-tmGreen mb-6 border-b border-gray-200 pb-2">Colleges and Universities</h4>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">國立臺灣大學</div>
+                                    <div class="text-xs text-gray-500 mt-1">National Taiwan University</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">國立中央大學</div>
+                                    <div class="text-xs text-gray-500 mt-1">National Central University</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">國立陽明交通大學</div>
+                                    <div class="text-xs text-gray-500 mt-1">National Yang Ming Chiao Tung University</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">國立臺北科技大學</div>
+                                    <div class="text-xs text-gray-500 mt-1">National Taipei University of Technology</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">國立中興大學</div>
+                                    <div class="text-xs text-gray-500 mt-1">National Chung Hsing University</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">國立成功大學</div>
+                                    <div class="text-xs text-gray-500 mt-1">National Cheng Kung University</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">國立臺灣師範大學</div>
+                                    <div class="text-xs text-gray-500 mt-1">National Taiwan Normal University</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">亞東科技大學</div>
+                                    <div class="text-xs text-gray-500 mt-1">Asia Eastern University of Science and Technology</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">龍華科技大學</div>
+                                    <div class="text-xs text-gray-500 mt-1">Lunghwa University of Science and Technology</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">嶺東科技大學</div>
+                                    <div class="text-xs text-gray-500 mt-1">Ling Tung University</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">修平科技大學</div>
+                                    <div class="text-xs text-gray-500 mt-1">Hsiuping University of Science and Technology</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">南臺科技大學</div>
+                                    <div class="text-xs text-gray-500 mt-1">Southern-Taiwan University of Science and Technology</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">崑山科技大學</div>
+                                    <div class="text-xs text-gray-500 mt-1">Kun Shan University</div>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                                <div class="flex flex-col items-center">
+                                    <img src="images/Department of Mechanical Engineering, NTU.jpg" class="h-48 w-full object-cover rounded-lg mb-2">
+                                    <p class="text-sm text-gray-600 text-center">Department of Mechanical Engineering, NTU</p>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <img src="images/Cobot and Automation Training Center, NCU.png" class="h-48 w-full object-cover rounded-lg mb-2">
+                                    <p class="text-sm text-gray-600 text-center">Cobot and Automation Training Center, NCU</p>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <img src="images/Ling Tung University, LTU.JPG" class="h-48 w-full object-cover rounded-lg mb-2" alt="Ling Tung University, LTU">
+                                    <p class="text-sm text-gray-600 text-center">Ling Tung University, LTU</p>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <img src="images/Department of Mechanical Engineering, HUST.png" class="h-48 w-full object-cover rounded-lg mb-2">
+                                    <p class="text-sm text-gray-600 text-center">Department of Mechanical Engineering, HUST</p>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <img src="images/Department of Intelligent Robotics Engineering, KSU.jpg" class="h-48 w-full object-cover rounded-lg mb-2">
+                                    <p class="text-sm text-gray-600 text-center">Department of Intelligent Robotics Engineering, KSU</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-lg font-bold text-tmGreen mb-6 border-b border-gray-200 pb-2">High Schools</h4>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">新北市立三重商工</div>
+                                    <div class="text-xs text-tmDark mt-1 mb-1">AI 5.0人機協作育才中心</div>
+                                    <div class="text-xs text-gray-500">New Taipei San-Chung Commercial and Industrial Vocation High School</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">南港高工</div>
+                                    <div class="text-xs text-gray-500 mt-1">Taipei Municipal Nangang Vocational High School</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">台中高工</div>
+                                    <div class="text-xs text-tmDark mt-1 mb-1">臺中市智慧製造技術教學中心</div>
+                                    <div class="text-xs text-gray-500">Taichung Municipal Taichung Industrial Senior High School</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">高雄高工</div>
+                                    <div class="text-xs text-gray-500 mt-1">Kaohsiung Municipal Kaohsiung Industrial High School</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">桃園永豐高中</div>
+                                    <div class="text-xs text-tmDark mt-1 mb-1">智慧AI科學教育中心</div>
+                                    <div class="text-xs text-gray-500">Taoyuan Municipal Yung-Feng High School</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">桃園市世紀綠能工商高級中等學校</div>
+                                    <div class="text-xs text-gray-500 mt-1">Century Green Energy Vocational Senior High School</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">沙鹿高工</div>
+                                    <div class="text-xs text-tmDark mt-1 mb-1">智慧自動化技術教學中心</div>
+                                    <div class="text-xs text-gray-500">Taichung Municipal Shalu Industrial High School</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">國立成功大學附屬臺南工業高級中等學校</div>
+                                    <div class="text-xs text-gray-500 mt-1">The Affiliated Tainan Industrial Senior High School of National Cheng Kung University</div>
+                                </div>
+                                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center h-40">
+                                    <div class="text-sm font-bold text-tmDark">國立臺南高級海事水產職業學校</div>
+                                    <div class="text-xs text-gray-500 mt-1">National Tainan Senior Marine Fishery Vocational School</div>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+                                <div class="flex flex-col items-center">
+                                    <img src="images/AI 5.0 Human-Machine Collaboration Talent Development Center, SCVS.jpg" class="h-48 w-full object-cover rounded-lg mb-2" alt="SCVS">
+                                    <p class="text-sm text-gray-600 text-center">AI 5.0 Human-Machine Collaboration Talent Development Center, SCVS</p>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <img src="images/Taipei Municipal Nangang Vocational High School.jpg" class="h-48 w-full object-cover rounded-lg mb-2">
+                                    <p class="text-sm text-gray-600 text-center">Taipei Municipal Nangang Vocational High School</p>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <img src="images/Taoyuan Municipal Yung-Feng High School.jpg" class="h-48 w-full object-cover rounded-lg mb-2">
+                                    <p class="text-sm text-gray-600 text-center">Taoyuan Municipal Yung-Feng High School</p>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <img src="images/Taichung Municipal Taichung Industrial Senior High School.jpg" class="h-48 w-full object-cover rounded-lg mb-2">
+                                    <p class="text-sm text-gray-600 text-center">Taichung Municipal Taichung Industrial Senior High School</p>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <img src="images/Taichung Municipal Shalu Industrial High School.jpg" class="h-48 w-full object-cover rounded-lg mb-2">
+                                    <p class="text-sm text-gray-600 text-center">Taichung Municipal Shalu Industrial High School</p>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <img src="images/Kaohsiung Municipal Kaohsiung Industrial High School.jpg" class="h-48 w-full object-cover rounded-lg mb-2">
+                                    <p class="text-sm text-gray-600 text-center">Kaohsiung Municipal Kaohsiung Industrial High School</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="competition" class="page-section">
+            <section class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <img src="images/競賽款.png" alt="全國智慧製造應用競賽 Techman Robot Smart Manufacturing Application Competition" class="mx-auto w-full max-w-5xl px-4">
+                    </div>
+
+                    <div class="mb-24 timeline-item">
+                        <div class="bg-white border border-gray-100 rounded-2xl shadow-md p-6 max-w-3xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+                            <div class="absolute left-0 top-0 w-2 h-full bg-tmRed"></div>
+                            
+                            <div class="flex flex-col md:flex-row items-center gap-6">
+                                <div class="flex-shrink-0 bg-red-50 text-tmRed rounded-full w-16 h-16 flex items-center justify-center shadow-inner">
+                                    <i class="fas fa-bullhorn text-2xl animate-pulse"></i>
+                                </div>
+                                <div class="flex-grow text-center md:text-left">
+                                    <div class="text-tmRed font-bold text-sm mb-1 tracking-wider uppercase">Latest News</div>
+                                    <p class="text-tmDark text-lg md:text-xl font-bold tracking-wide">
+                                        2026 競賽已圓滿落幕，我們明年見!!
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 得獎名單區塊 -->
+                    <div class="mb-24 timeline-item">
+                        <h3 class="text-2xl font-bold text-tmDark mb-12 text-center">得獎名單</h3>
+                        <div class="max-w-3xl mx-auto bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 p-2 md:p-3 flex items-center justify-center">
+                            <img src="https://drive.google.com/thumbnail?id=1LzYF6tm_KMvkvmlc5JVSS7P6bdarBzLj&sz=w2000" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1LzYF6tm_KMvkvmlc5JVSS7P6bdarBzLj';" alt="得獎名單" class="w-full h-auto rounded-xl mx-auto object-contain">
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3 class="text-2xl font-bold text-tmDark mb-12 text-center border-t border-gray-100 pt-20">Previous Winners</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                            
+                            <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition">
+                                <div class="text-center mb-6">
+                                    <div class="text-xl font-bold text-tmGreen">第一屆</div>
+                                    <div class="text-sm text-gray-400 font-bold">(2022)</div>
+                                </div>
+                                <div class="space-y-6">
+                                    <div>
+                                        <h4 class="font-bold text-tmDark mb-2 border-b border-gray-100 pb-1">應用實務組</h4>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">金獎 :</span> 哈哈開心隊 - 中正中學</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銀獎 :</span> 威猛無常 - 高雄高工</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銅獎 :</span> 捍衛者 - 高雄高工</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-tmDark mb-2 border-b border-gray-100 pb-1">智慧機器人組</h4>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">金獎 :</span> 地精冒險 - 國立中央大學</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銀獎 :</span> 爆肝工程師巴布 - 國立臺北科技大學</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銅獎 :</span> 眼明手快 - 淡江大學</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-tmDark mb-2 border-b border-gray-100 pb-1">AI 創新組</h4>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">金獎 :</span> Robot can help - 國立臺灣師範大學</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銀獎 :</span> 龍華AI創新組 - 龍華科技大學</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銅獎 :</span> 永康水果班 - 南臺科技大學</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition">
+                                <div class="text-center mb-6">
+                                    <div class="text-xl font-bold text-tmGreen">第二屆</div>
+                                    <div class="text-sm text-gray-400 font-bold">(2023)</div>
+                                </div>
+                                <div class="space-y-6">
+                                    <div>
+                                        <h4 class="font-bold text-tmDark mb-2 border-b border-gray-100 pb-1">應用實務組</h4>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">金獎 :</span> 臥推的孩子 - 高雄高工</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銀獎 :</span> 問你啊 - 南港高工</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銅獎 :</span> 瘋狂嘎抓 - 臺中高工</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-tmDark mb-2 border-b border-gray-100 pb-1">智慧機器人組</h4>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">金獎 :</span> 早安你好，祝你有個美好的一天 - 國立高雄科技大學</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銀獎 :</span> 未來星人 - 國立中央大學</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銅獎 :</span> 機械小牛 - 淡江大學</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-tmDark mb-2 border-b border-gray-100 pb-1">AI 創新組</h4>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">金獎 :</span> 台德友好 - 國立臺灣大學</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銀獎 :</span> 我是說在座的各位都不能回收 - 國立臺灣大學</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銅獎 :</span> EE621傳奇 - 國立交通大學</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition">
+                                <div class="text-center mb-6">
+                                    <div class="text-xl font-bold text-tmGreen">第三屆</div>
+                                    <div class="text-sm text-gray-400 font-bold">(2024)</div>
+                                </div>
+                                <div class="space-y-6">
+                                    <div>
+                                        <h4 class="font-bold text-tmDark mb-2 border-b border-gray-100 pb-1">物流應用組</h4>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">金獎 :</span> 徐○辰、張○翰 - 台中高工</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銀獎 :</span> 黃○恩、吳○倫 - 高雄高工</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銅獎 :</span> 蔡○宇、陳○祐 - 臺北市立陽明高級中學</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-tmDark mb-2 border-b border-gray-100 pb-1">無人商店組</h4>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">金獎 :</span> 張○嘉、鄧○融 - 南港高工</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銀獎 :</span> 林○霆、林○楷 - 松山工農</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銅獎 :</span> 廖○安、鄭○婕 - 台中高工</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-tmDark mb-2 border-b border-gray-100 pb-1">AI 創新組</h4>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">金獎 :</span> 煞氣a拿獎金 - 國立臺灣大學</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銀獎 :</span> 大小女力老杯隊 - 國立虎尾科技大學</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銅獎 :</span> 達姆嘎啦嘎啦 - 淡江大學</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition">
+                                <div class="text-center mb-6">
+                                    <div class="text-xl font-bold text-tmGreen">第四屆</div>
+                                    <div class="text-sm text-gray-400 font-bold">(2025)</div>
+                                </div>
+                                <div class="space-y-6">
+                                    <div>
+                                        <h4 class="font-bold text-tmDark mb-2 border-b border-gray-100 pb-1">初階A組</h4>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">金獎 :</span> 高○翔、曹○語 - 世紀綠能工商</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銀獎 :</span> 朱○澄、黃○皓 - 高雄高工</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銅獎 :</span> 沈○祥、游○銘 - 世紀綠能工商</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-tmDark mb-2 border-b border-gray-100 pb-1">初階B組</h4>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">金獎 :</span> 郭○攸、鄔○珊 - 臺北市立陽明高級中學</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銀獎 :</span> 鍾○睿、郭○愷 - 臺北市立陽明高級中學</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銅獎 :</span> 吳○廷、潘○宣 - 松山工農 & 內湖高工</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-tmDark mb-2 border-b border-gray-100 pb-1">進階C組</h4>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">金獎 :</span> 張○嘉 - 南港高工</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銀獎 :</span> 李○辰、林○楷 - 松山工農</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銅獎 :</span> 徐○辰、陳○杰 - 臺中高工</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-tmDark mb-2 border-b border-gray-100 pb-1">AI 創新組</h4>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">金獎 :</span> 使用前請詳閱說明書 / 淡江大學</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銀獎 :</span> 志在臂得 / 國立臺灣大學</p>
+                                        <p class="text-sm text-gray-600"><span class="font-bold text-black">銅獎 :</span> 大大小小女力與老杯 / 國立虎尾科技大學</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="contact" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 py-20">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                    <div>
+                        <h2 class="text-3xl font-bold text-tmDark mb-8">Contact Us</h2>
+                        <p class="text-gray-600 mb-8">
+                            Whether for course consultation, industry-academia cooperation, or equipment purchase, please feel free to contact us.
+                        </p>
+                        <div class="space-y-6 text-gray-600">
+                            <p class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-tmGreen mt-1 w-8"></i>
+                                <span>5F, No. 58-2, Huaya 2nd Rd., Guishan Dist., Taoyuan City 33383, Taiwan<br><span class="text-sm text-gray-400">Techman Robot Global Training Center</span></span>
+                            </p>
+                            <p class="flex items-center">
+                                <i class="fas fa-phone text-tmGreen w-8"></i>
+                                +886 3 328 8350
+                            </p>
+                            <p class="flex items-center">
+                                <i class="fas fa-envelope text-tmGreen w-8"></i>
+                                TRI_TC@tm-robot.com
+                            </p>
+                            <a href="https://moodle.tm-robot.com/mymoodle/login/index.php" target="_blank" rel="noopener noreferrer" class="flex items-center text-tmGreen font-bold hover:text-green-700">
+                                <i class="fas fa-graduation-cap w-8"></i> Online Training
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl shadow border border-gray-100">
+                        <h3 class="text-xl font-bold text-tmDark mb-6">Send a Message</h3>
+                        <form id="contactForm" action="https://formspree.io/f/mlgdynnq" method="POST" class="space-y-5">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm text-gray-600 mb-1">Name / 姓名</label>
+                                    <input type="text" name="name" required class="w-full bg-gray-50 border border-gray-200 rounded p-2 focus:border-tmGreen focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-gray-600 mb-1">Country / 國家</label>
+                                    <input type="text" name="country" required class="w-full bg-gray-50 border border-gray-200 rounded p-2 focus:border-tmGreen focus:outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-600 mb-1">School or Company Name / 學校 or 公司名稱</label>
+                                <input type="text" name="org" required class="w-full bg-gray-50 border border-gray-200 rounded p-2 focus:border-tmGreen focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-600 mb-1">Department or Industry / 科系 or 產業</label>
+                                <input type="text" name="dept_industry" required class="w-full bg-gray-50 border border-gray-200 rounded p-2 focus:border-tmGreen focus:outline-none">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm text-gray-600 mb-1">Job title / 職稱</label>
+                                    <input type="text" name="title" required class="w-full bg-gray-50 border border-gray-200 rounded p-2 focus:border-tmGreen focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-gray-600 mb-1">Email</label>
+                                    <input type="email" name="email" required class="w-full bg-gray-50 border border-gray-200 rounded p-2 focus:border-tmGreen focus:outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-600 mb-1">Message</label>
+                                <textarea name="message" rows="4" class="w-full bg-gray-50 border border-gray-200 rounded p-2 focus:border-tmGreen focus:outline-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-tmGreen text-white py-3 rounded font-bold hover:bg-green-600 transition">Submit</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-900 text-gray-400 py-8 text-center text-sm">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-center items-center gap-16">
+            <div class="flex flex-col items-center md:items-start gap-6">
+                <div class="flex items-center gap-6 bg-white/10 p-3 rounded-lg">
+                    <img src="TM Logo.png" alt="TM Logo" class="h-10 w-auto">
+                    <img src="TC Logo.png" alt="TC Logo" class="h-10 w-auto">
+                </div>
+                <div class="space-x-6 text-2xl flex items-center">
+                    <a href="https://www.facebook.com/tmtrainingcenter" target="_blank" rel="noopener noreferrer" class="hover:text-white transition text-[#1877F2]"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.youtube.com/@TMAcademy_TMTC" target="_blank" rel="noopener noreferrer" class="hover:text-white transition text-[#FF0000]"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.linkedin.com/company/103867037" target="_blank" rel="noopener noreferrer" class="hover:text-white transition text-[#0077B5]"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://moodle.tm-robot.com/mymoodle/login/index.php" target="_blank" rel="noopener noreferrer" class="hover:text-white transition text-tmGreen" title="Online Training"><i class="fas fa-graduation-cap"></i></a>
+                </div>
+            </div>
+            
+            <div class="flex-shrink-0">
+                 <img src="images/Skill for one.png" alt="Skill for one" class="h-64 w-auto">
+            </div>
+        </div>
+        
+        <div class="mt-8 border-t border-gray-800 pt-8">
+            <span>&copy; Techman Robot | Global Training & Academic Collaboration Center</span>
+        </div>
+    </footer>
+
+    <script>
+    // 核心切換函式
+    function showPage(pageId, updateHistory = true) {
+        document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        
+        const safePageId = document.getElementById(pageId) ? pageId : 'home';
+        window.updateAcademySeo(safePageId);
+        const target = document.getElementById(safePageId);
+        
+        if (target) {
+            target.classList.add('active');
+            
+            target.style.animation = 'none';
+            target.offsetHeight; /* trigger reflow */
+            target.style.animation = 'fadeIn 0.4s ease-out';
+        }
+
+        const navBtn = document.querySelector(`.nav-item[data-page="${safePageId}"]`);
+        if (navBtn) navBtn.classList.add('active');
+
+        if (updateHistory) {
+            const newUrl = safePageId === 'home' ? '/' : '/' + safePageId;
+            if (window.location.pathname !== newUrl) {
+                history.pushState({page: safePageId}, "", newUrl);
+            }
+        }
+        
+        window.scrollTo(0, 0);
+    }
+
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.toggle('hidden');
+    }
+
+    window.onpopstate = function(event) {
+        const path = window.location.pathname.replace(/^\/+|\/+$/g, ''); 
+        showPage(path || 'home', false); 
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        let path = window.location.pathname.replace(/^\/+|\/+$/g, ''); 
+        if (!path) {
+            path = window.location.hash.substring(1);
+        }
+
+        const initialPage = path || 'home';
+        showPage(initialPage, false);
+
+        // 漸進式浮現動畫 (Scroll Reveal)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // 表單處理邏輯
+        const form = document.getElementById('contactForm');
+        if (form) {
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault(); 
+
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalBtnText = submitBtn.innerText;
+                
+                submitBtn.disabled = true;
+                submitBtn.innerText = 'Sending...';
+
+                const data = new FormData(form);
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: form.method,
+                        body: data,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (response.ok) {
+                        Swal.fire({
+                            title: 'Success!',
+                            text: 'Your message has been sent successfully.',
+                            icon: 'success',
+                            confirmButtonColor: '#77BC1F'
+                        });
+                        form.reset(); 
+                    } else {
+                        const errorData = await response.json();
+                        console.error('Formspree Error:', errorData);
+                        Swal.fire({
+                            title: 'Oops!',
+                            text: 'Something went wrong. Please try again later.',
+                            icon: 'error',
+                            confirmButtonColor: '#E60012'
+                        });
+                    }
+                } catch (error) {
+                    console.error('Network Error:', error);
+                    Swal.fire({
+                        title: 'Error',
+                        text: 'Network error. Please check your connection.',
+                        icon: 'error',
+                        confirmButtonColor: '#E60012'
+                    });
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = originalBtnText;
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>
