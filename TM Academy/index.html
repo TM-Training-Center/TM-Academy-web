@@ -533,8 +533,19 @@
                     </div>
 
                     <div class="mt-20 border-t border-gray-200 pt-16">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                            <div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+                            <div class="lg:col-span-1">
+                                <h3 class="text-2xl font-bold text-tmDark mb-6 border-l-4 border-tmGreen pl-4">AICC 檢定平台入口</h3>
+                                <div class="space-y-6">
+                                    <div>
+                                        <a href="https://aicc.tm-robot.com/mymoodle/local/tm_certification/login.php" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-tmGreen text-white px-6 py-3 rounded hover:bg-green-600 transition">
+                                            <i class="fas fa-right-to-bracket mr-2"></i> 進入檢定平台
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-1">
                                 <h3 class="text-2xl font-bold text-tmDark mb-6 border-l-4 border-tmGreen pl-4">資源下載</h3>
                                 <div class="space-y-6">
                                     <div>
@@ -545,7 +556,7 @@
                                 </div>
                             </div>
 
-                            <div>
+                            <div class="md:col-span-2 lg:col-span-2">
                                                                 <h3 class="text-2xl font-bold text-tmDark mb-6 border-l-4 border-tmGreen pl-4">全國認證之合格場域</h3>
 
                                 <div id="certification-site-directory" class="bg-gray-50 p-5 rounded-xl border border-gray-100">
@@ -578,7 +589,7 @@
                                     </div>
 
                                     <p id="certification-site-status" class="text-sm text-gray-500 mb-3" aria-live="polite">場域資料載入中…</p>
-                                    <div id="certification-site-list" class="space-y-3" aria-live="polite"></div>
+                                    <div id="certification-site-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3" aria-live="polite"></div>
                                     <noscript><p class="text-sm text-red-600">請啟用 JavaScript 以查看合格場域名單。</p></noscript>
                                 </div>
 
@@ -769,15 +780,15 @@
                                         statusElement.textContent = `共 ${filtered.length} 個合格場域` + (usingFallback ? '・雲端資料尚未同步，顯示 2026/10/14 備份' : '');
 
                                         if (filtered.length === 0) {
-                                            listElement.append(createElement('p', 'bg-white border border-gray-200 rounded-lg p-6 text-center text-sm text-gray-500', '找不到符合條件的場域'));
+                                            listElement.append(createElement('p', 'sm:col-span-2 bg-white border border-gray-200 rounded-lg p-6 text-center text-sm text-gray-500', '找不到符合條件的場域'));
                                             return;
                                         }
 
                                         filtered.forEach(site => {
-                                            const card = createElement('article', 'bg-white border border-gray-200 rounded-lg p-4 hover:border-tmGreen hover:shadow-sm transition');
+                                            const card = createElement('article', 'bg-white border border-gray-200 rounded-lg p-4 hover:border-tmGreen hover:shadow-sm transition flex flex-col');
                                             const location = createElement('p', 'text-xs text-gray-500 mb-1', `${site.county}・${site.region}`);
                                             const name = createElement('h4', 'font-bold text-tmDark leading-relaxed', site.schoolName);
-                                            const badges = createElement('div', 'flex flex-wrap gap-2 mt-3');
+                                            const badges = createElement('div', 'flex flex-wrap gap-2 mt-auto pt-3');
 
                                             site.levels.forEach(level => {
                                                 badges.append(createElement('span', `text-xs font-medium px-2 py-1 rounded ${badgeClass(level)}`, level));
