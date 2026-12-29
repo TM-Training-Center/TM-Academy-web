@@ -595,136 +595,10 @@
 
                                 <script>
                                 (() => {
-                                    const spreadsheetId = '1pUwzP4HqYLd3cwnMED1IPdMJAlZ7y3zTqzR_Gkwt890';
-                                    const sheetGid = '0';
-                                    // 按欄名解析，避免新增欄位造成顯示與排序錯位。
-                                    const query = 'select *';
-                                    const sheetUrl = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?gid=${sheetGid}&headers=1&tqx=out:json&tq=${encodeURIComponent(query)}`;
-
-                                    const fallbackSites = [
-    {
-        "id": "TPE001",
-        "schoolName": "臺北市立南港高級工業職業學校",
-        "county": "臺北市",
-        "region": "北部",
-        "levels": [
-            "初級",
-            "中級",
-            "高級"
-        ],
-        "order": 1.0
-    },
-    {
-        "id": "TPE002",
-        "schoolName": "桃園市世紀綠能工商高級中等學校",
-        "county": "桃園市",
-        "region": "北部",
-        "levels": [
-            "初級"
-        ],
-        "order": 2.0
-    },
-    {
-        "id": "TPE003",
-        "schoolName": "桃園市立永豐高級中等學校",
-        "county": "桃園市",
-        "region": "北部",
-        "levels": [
-            "初級"
-        ],
-        "order": 3.0
-    },
-    {
-        "id": "TXG004",
-        "schoolName": "勞動部勞動力發展署_中彰投分署",
-        "county": "臺中市",
-        "region": "中部",
-        "levels": [
-            "機構版"
-        ],
-        "order": 4.0
-    },
-    {
-        "id": "TXG002",
-        "schoolName": "修平科技大學",
-        "county": "臺中市",
-        "region": "中部",
-        "levels": [
-            "初級",
-            "中級",
-            "高級"
-        ],
-        "order": 5.0
-    },
-    {
-        "id": "TXG001",
-        "schoolName": "臺中市立臺中工業高級中等學校",
-        "county": "臺中市",
-        "region": "中部",
-        "levels": [
-            "初級",
-            "中級",
-            "高級"
-        ],
-        "order": 6.0
-    },
-    {
-        "id": "TXG003",
-        "schoolName": "臺中市立沙鹿工業高級中等學校",
-        "county": "臺中市",
-        "region": "中部",
-        "levels": [
-            "初級"
-        ],
-        "order": 7.0
-    },
-    {
-        "id": "TNN001",
-        "schoolName": "南臺科技大學",
-        "county": "臺南市",
-        "region": "南部",
-        "levels": [
-            "初級",
-            "中級",
-            "高級"
-        ],
-        "order": 8.0
-    },
-    {
-        "id": "TNN003",
-        "schoolName": "崑山科技大學",
-        "county": "臺南市",
-        "region": "南部",
-        "levels": [
-            "初級",
-            "中級",
-            "高級"
-        ],
-        "order": 9.0
-    },
-    {
-        "id": "TNN002",
-        "schoolName": "國立臺南高級海事水產職業學校",
-        "county": "臺南市",
-        "region": "南部",
-        "levels": [
-            "初級"
-        ],
-        "order": 10.0
-    },
-    {
-        "id": "KHH001",
-        "schoolName": "高雄市立高雄高級工業職業學校",
-        "county": "高雄市",
-        "region": "南部",
-        "levels": [
-            "初級",
-            "中級",
-            "高級"
-        ],
-        "order": 11.0
-    }
-];
+                                    const venueApiUrl = 'https://aicc.tm-robot.com/mymoodle/local/tm_certification/api/v1/venues.php';
+                                    const cacheKey = 'tmAcademyCertificationSites';
+                                    const cacheTtlMs = 24 * 60 * 60 * 1000;
+                                    const requestTimeoutMs = 8000;
 
                                     const searchInput = document.getElementById('certification-site-search');
                                     const listElement = document.getElementById('certification-site-list');
@@ -732,8 +606,9 @@
                                     const regionButtons = document.querySelectorAll('[data-cert-region]');
                                     const levelButtons = document.querySelectorAll('[data-cert-level]');
 
-                                    let sites = fallbackSites;
-                                    let usingFallback = true;
+                                    let sites = [];
+                                    let loadState = 'loading';
+                                    let updatedAt = '';
                                     let activeRegion = '全部';
                                     let activeLevel = '全部';
 
@@ -744,6 +619,30 @@
                                         element.className = className;
                                         if (text !== undefined) element.textContent = text;
                                         return element;
+                                    }
+
+                                    function displayName(name) {
+                                        return String(name || '').replace(/_/g, ' - ');
+                                    }
+
+                                    function displayCounty(county) {
+                                        return String(county || '').replace(/台/g, '臺');
+                                    }
+
+                                    function formatUpdatedAt(value) {
+                                        const date = new Date(value);
+                                        if (Number.isNaN(date.getTime())) return '';
+                                        const parts = new Intl.DateTimeFormat('en-CA', {
+                                            timeZone: 'Asia/Taipei',
+                                            year: 'numeric',
+                                            month: '2-digit',
+                                            day: '2-digit',
+                                            hour: '2-digit',
+                                            minute: '2-digit',
+                                            hour12: false
+                                        }).formatToParts(date);
+                                        const pick = type => (parts.find(part => part.type === type) || {}).value || '';
+                                        return `${pick('year')}/${pick('month')}/${pick('day')} ${pick('hour')}:${pick('minute')}`;
                                     }
 
                                     function setButtonGroup(buttons, selectedValue, dataKey) {
@@ -766,18 +665,40 @@
                                         return 'bg-green-50 text-green-700';
                                     }
 
+                                    function statusSuffix() {
+                                        const stamp = formatUpdatedAt(updatedAt);
+                                        return stamp ? `・更新於 ${stamp}` : '';
+                                    }
+
                                     function renderSites() {
+                                        listElement.replaceChildren();
+
+                                        if (loadState === 'loading') {
+                                            statusElement.textContent = '場域資料載入中…';
+                                            return;
+                                        }
+
+                                        if (loadState === 'error') {
+                                            statusElement.textContent = '無法載入場域資料';
+                                            listElement.append(createElement('p', 'sm:col-span-2 bg-white border border-gray-200 rounded-lg p-6 text-center text-sm text-gray-500', '請稍後再試'));
+                                            return;
+                                        }
+
                                         const keyword = normalize(searchInput.value);
                                         const filtered = sites.filter(site => {
-                                            const searchable = normalize(`${site.schoolName}${site.county}${site.region}${site.id}`);
+                                            const searchable = normalize(`${site.schoolName}${displayName(site.schoolName)}${site.county}${displayCounty(site.county)}${site.region}${site.id}`);
                                             const matchesKeyword = !keyword || searchable.includes(keyword);
                                             const matchesRegion = activeRegion === '全部' || site.region === activeRegion;
                                             const matchesLevel = activeLevel === '全部' || site.levels.includes(activeLevel);
                                             return matchesKeyword && matchesRegion && matchesLevel;
                                         });
 
-                                        listElement.replaceChildren();
-                                        statusElement.textContent = `共 ${filtered.length} 個合格場域` + (usingFallback ? '・雲端資料尚未同步，顯示 2026/10/14 備份' : '');
+                                        statusElement.textContent = `共 ${filtered.length} 個合格場域${statusSuffix()}`;
+
+                                        if (sites.length === 0) {
+                                            listElement.append(createElement('p', 'sm:col-span-2 bg-white border border-gray-200 rounded-lg p-6 text-center text-sm text-gray-500', '目前沒有合格場域'));
+                                            return;
+                                        }
 
                                         if (filtered.length === 0) {
                                             listElement.append(createElement('p', 'sm:col-span-2 bg-white border border-gray-200 rounded-lg p-6 text-center text-sm text-gray-500', '找不到符合條件的場域'));
@@ -786,8 +707,8 @@
 
                                         filtered.forEach(site => {
                                             const card = createElement('article', 'bg-white border border-gray-200 rounded-lg p-4 hover:border-tmGreen hover:shadow-sm transition flex flex-col');
-                                            const location = createElement('p', 'text-xs text-gray-500 mb-1', `${site.county}・${site.region}`);
-                                            const name = createElement('h4', 'font-bold text-tmDark leading-relaxed', site.schoolName);
+                                            const location = createElement('p', 'text-xs text-gray-500 mb-1', `${displayCounty(site.county)}・${site.region}`);
+                                            const name = createElement('h4', 'font-bold text-tmDark leading-relaxed', displayName(site.schoolName));
                                             const badges = createElement('div', 'flex flex-wrap gap-2 mt-auto pt-3');
 
                                             site.levels.forEach(level => {
@@ -799,54 +720,91 @@
                                         });
                                     }
 
-                                    function parseSheetResponse(text) {
-                                        const start = text.indexOf('{');
-                                        const end = text.lastIndexOf('}');
-                                        if (start === -1 || end === -1) throw new Error('Invalid spreadsheet response');
-
-                                        const payload = JSON.parse(text.slice(start, end + 1));
-                                        if (payload.status === 'error' || !payload.table) throw new Error('Spreadsheet query failed');
-
-                                        const columns = new Map(payload.table.cols.map((column, index) => [
-                                            String(column.label || '').replace(/^\uFEFF/, '').trim(), index
-                                        ]));
-                                        const required = ['編號', '學校名稱', '縣市', '地區', '初級', '中級', '高級', '顯示', '排序'];
-                                        const missing = required.filter(name => !columns.has(name));
-                                        if (missing.length) throw new Error(`缺少欄位：${missing.join('、')}`);
-                                        const enabled = value => value === true || value === 1 ||
-                                            ['true', '1', '是', 'yes', '✓'].includes(String(value ?? '').trim().toLowerCase());
-                                        return (payload.table.rows || []).flatMap(row => {
-                                            const value = name => row.c?.[columns.get(name)]?.v ?? '';
-                                            if (!enabled(value('顯示'))) return [];
-                                            const schoolName = String(value('學校名稱')).trim();
-                                            if (!schoolName) return [];
-                                            const rawOrder = value('排序');
-                                            const order = Number(rawOrder);
+                                    function parseVenueResponse(payload) {
+                                        if (!payload || payload.ok !== true || !Array.isArray(payload.results)) {
+                                            throw new Error('Invalid venue response');
+                                        }
+                                        return payload.results.flatMap(item => {
+                                            const schoolName = String(item && item.name || '').trim();
+                                            const levels = Array.isArray(item && item.levels)
+                                                ? item.levels.map(level => String(level && level.label || '').trim()).filter(Boolean)
+                                                : [];
+                                            if (!schoolName || levels.length === 0) return [];
                                             return [{
-                                                id: String(value('編號')).trim(),
+                                                id: String(item.code || '').trim(),
                                                 schoolName,
-                                                county: String(value('縣市')).trim(),
-                                                region: String(value('地區')).trim(),
-                                                levels: ['初級', '中級', '高級', '機構版'].filter(name => enabled(value(name))),
-                                                order: String(rawOrder).trim() !== '' && Number.isFinite(order) ? order : 9999
+                                                county: String(item.city || '').trim(),
+                                                region: String(item.region || '').trim(),
+                                                levels
                                             }];
-                                        }).sort((a, b) => a.order - b.order);
+                                        });
+                                    }
+
+                                    function readCache() {
+                                        try {
+                                            const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+                                            if (!cached || !Array.isArray(cached.sites) || !cached.savedAt) return null;
+                                            if (Date.now() - Number(cached.savedAt) > cacheTtlMs) return null;
+                                            return cached;
+                                        } catch (error) {
+                                            return null;
+                                        }
+                                    }
+
+                                    function writeCache(nextSites, nextUpdatedAt) {
+                                        try {
+                                            localStorage.setItem(cacheKey, JSON.stringify({
+                                                savedAt: Date.now(),
+                                                updatedAt: nextUpdatedAt,
+                                                sites: nextSites
+                                            }));
+                                        } catch (error) {
+                                            // Ignore storage failures. The live list can still be shown.
+                                        }
+                                    }
+
+                                    async function fetchVenues() {
+                                        const controller = new AbortController();
+                                        const timer = setTimeout(() => controller.abort(), requestTimeoutMs);
+                                        try {
+                                            const response = await fetch(venueApiUrl, {
+                                                cache: 'no-store',
+                                                credentials: 'omit',
+                                                signal: controller.signal
+                                            });
+                                            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                                            const payload = await response.json();
+                                            return {
+                                                sites: parseVenueResponse(payload),
+                                                updatedAt: payload.generatedAt || ''
+                                            };
+                                        } finally {
+                                            clearTimeout(timer);
+                                        }
                                     }
 
                                     async function loadSites() {
+                                        loadState = 'loading';
                                         renderSites();
 
                                         try {
-                                            const response = await fetch(sheetUrl, { cache: 'no-store' });
-                                            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-                                            const liveSites = parseSheetResponse(await response.text());
-                                            sites = liveSites;
-                                            usingFallback = false;
+                                            const live = await fetchVenues();
+                                            sites = live.sites;
+                                            updatedAt = live.updatedAt;
+                                            loadState = 'ready';
+                                            writeCache(sites, updatedAt);
                                             renderSites();
                                         } catch (error) {
-                                            console.warn('Certification sites could not be synchronized. Showing fallback data.', error);
-                                            usingFallback = true;
+                                            const cached = readCache();
+                                            if (cached) {
+                                                sites = cached.sites;
+                                                updatedAt = cached.updatedAt || '';
+                                                loadState = 'ready';
+                                            } else {
+                                                sites = [];
+                                                updatedAt = '';
+                                                loadState = 'error';
+                                            }
                                             renderSites();
                                         }
                                     }
